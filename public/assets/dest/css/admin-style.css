@@ -1,0 +1,130 @@
+/* public/assets/dest/css/admin-style.css */
+
+/* --- Cấu trúc và căn chỉnh chung --- */
+.admin-container {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* --- Form Thêm Sản phẩm (Đầu trang) --- */
+.form-inline {
+  /* Đảm bảo form nằm trên một hàng, với các input được căn giữa */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end; /* Căn chỉnh các label và input theo đáy */
+  justify-content: space-between; /* Đẩy các phần tử ra xa nhau */
+
+  background-color: #f8f9fa; /* Màu nền nhẹ cho khu vực form */
+  border: 1px solid #dee2e6 !important;
+  border-radius: 5px;
+}
+
+.form-inline .form-group {
+  margin-bottom: 10px; /* Thêm khoảng cách nếu xuống hàng */
+}
+
+.form-inline label {
+  display: block; /* Đảm bảo label chiếm hết chiều rộng */
+  font-weight: 500;
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: #555;
+}
+
+.form-inline .form-control {
+  width: 100%;
+  max-width: 180px; /* Giới hạn chiều rộng input để vừa hàng */
+  height: 34px;
+  font-size: 13px;
+}
+
+.form-inline button[type="submit"] {
+  /* Nút Thêm (Màu xanh dương đậm giống hình ảnh) */
+  background-color: #007bff;
+  border-color: #007bff;
+  height: 34px;
+  line-height: 1;
+  padding: 6px 15px;
+  margin-top: 0px !important; /* Căn nút thẳng hàng với các input */
+}
+
+/* --- Bảng Sản phẩm --- */
+.product-table {
+  font-size: 13px;
+  border: 1px solid #ddd;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05); /* Thêm bóng mờ */
+}
+
+.product-table thead th {
+  background-color: #e9ecef; /* Màu nền xám nhạt cho tiêu đề */
+  color: #495057;
+  font-weight: 600;
+  text-align: center;
+}
+
+.product-table tbody td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Căn chỉnh cột Tên và Mô tả sang trái (Nếu cần) */
+.product-table tbody tr td:nth-child(3), /* Cột Tên */
+.product-table tbody tr td:nth-child(5) {
+  /* Cột Mô tả */
+  text-align: left;
+}
+
+/* --- Ảnh trong bảng --- */
+.product-table img {
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+}
+
+/* --- Thao tác và Nút bấm (Sửa/Xóa) --- */
+.table-actions {
+  min-width: 100px;
+}
+
+.table-actions .btn {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.table-actions .btn-warning {
+  /* Nút Sửa (Màu vàng sáng) */
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #212529;
+}
+
+.table-actions .btn-danger {
+  /* Nút Xóa (Màu đỏ) */
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+/* --- Phân trang --- */
+.pagination {
+  margin: 15px 0;
+}
+
+.pagination > li > a,
+.pagination > li > span {
+  color: #007bff;
+}
+
+.pagination > .active > a,
+.pagination > .active > a:hover,
+.pagination > .active > span,
+.pagination > .active > span:hover {
+  background-color: #007bff; /* Màu xanh dương */
+  border-color: #007bff;
+}

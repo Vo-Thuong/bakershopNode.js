@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %>: <%= product.ten %></title>
+    <link
+      rel="stylesheet"
+      href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="/assets/dest/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="/assets/dest/css/style.css" />
+    <link rel="stylesheet" href="/assets/dest/css/admin-style.css" />
+    <style>
+      .edit-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+      .current-img {
+        max-width: 150px;
+        height: auto;
+        margin-top: 10px;
+        border: 1px solid #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <div class="container edit-container">
+      <h2 class="text-center">Sửa Sản phẩm: <%= product.ten %></h2>
+
+      <% if (errorMessage) { %>
+      <div class="alert alert-danger"><%= errorMessage %></div>
+      <% } %>
+
+      <form
+        action="/admin/products/edit/<%= product._id %>"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <input type="hidden" name="current_anh" value="<%= product.anh %>" />
+
+        <div class="form-group">
+          <label for="ten">Tên sản phẩm</label>
+          <input
+            type="text"
+            class="form-control"
+            id="ten"
+            name="ten"
+            value="<%= product.ten %>"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="gia">Giá</label>
+          <input
+            type="number"
+            class="form-control"
+            id="gia"
+            name="gia"
+            value="<%= product.gia %>"
+            required
+            min="0"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="mo_ta">Mô tả</label>
+          <textarea class="form-control" id="mo_ta" name="mo_ta" rows="3">
+<%= product.mo_ta %></textarea
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Ảnh hiện tại</label><br />
+          <img
+            src="<%= product.anh.startsWith('/uploads') ? product.anh : product.anh %>"
+            alt="Ảnh hiện tại"
+            class="current-img"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="anh">Chọn ảnh mới (Để thay đổi)</label>
+          <input type="file" class="form-control" id="anh" name="anh" />
+        </div>
+
+        <button type="submit" class="btn btn-warning">Lưu thay đổi</button>
+        <a href="/admin" class="btn btn-default">Quay lại</a>
+      </form>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="http://code.jquery.com/jquery-1.10.1.min.js"></script>
+    <script src="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+  </body>
+</html>
