@@ -32,7 +32,21 @@
     />
   </head>
   <body>
-    <%- include('partials/header') %>
+    <%- include('partials/header') %> <% if (messages.error) { %>
+    <div
+      style="
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+        text-align: center;
+      "
+    >
+      <%= messages.error %>
+    </div>
+    <% } %>
     <div class="inner-header">
       <div class="container">
         <div class="pull-left">

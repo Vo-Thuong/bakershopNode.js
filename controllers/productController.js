@@ -87,8 +87,7 @@ exports.getAdminPage = async (req, res) => {
 // B. XỬ LÝ THÊM SẢN PHẨM MỚI (CREATE)
 // ------------------------------------------------------------------
 exports.postAddProduct = async (req, res) => {
-  // req.body đã được Multer xử lý
-  const { ten, gia, mo_ta } = req.body; // req.file chứa thông tin file đã upload
+  const { ten, gia, mo_ta } = req.body;
   const anh = req.file
     ? `/uploads/${req.file.filename}`
     : "/images/no_image.png";
@@ -102,7 +101,7 @@ exports.postAddProduct = async (req, res) => {
       ten: ten,
       gia: parseFloat(gia),
       mo_ta: mo_ta,
-      anh: anh, // Lưu đường dẫn ảnh đã upload
+      anh: anh,
     });
 
     await newProduct.save();

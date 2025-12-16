@@ -3,23 +3,36 @@
 const express = require("express");
 const router = express.Router();
 const pageController = require("../controllers/pageController");
+const authMiddleware = require("../middleware/authMiddleware");
 
 // =================================================================
 // 1. ROUTES CHÍNH (GET)
 // =================================================================
 
 router.get("/", pageController.home);
+
 router.get("/about", pageController.about);
-router.get("/contact", pageController.contact);
+router.get("/contact", authMiddleware, pageController.contact);
+router.get("/detailProduct", pageController.getDetailProductPage);
+
+// =================================================================
+// 1. ROUTES USER (GET)
+// =================================================================
+router.get("/home", pageController.homeUser);
+router.get("/aboutUser", pageController.aboutUser);
+router.get("/contactUser", authMiddleware, pageController.contactUser);
+// 1. Route xử lý Thêm vào giỏ hàng
+router.get("/shoppingCard/:id", pageController.addToCard);
+
+// 2. Route hiển thị trang giỏ hàng
+router.get("/shoppingCard", pageController.getShoppingCardPage);
+router.get("/removeCardItem/:id", pageController.removeCardItem);
 
 // =================================================================
 // 2. ROUTES ĐĂNG NHẬP (Login)
 // =================================================================
 
 // Route để hiển thị form Đăng nhập
-// ĐÃ SỬA: Dùng hàm getLoginPage (trong pageController.js bạn gọi là getLoginPage)
-// Lưu ý: Trong file pageController.js bạn gửi trước đó, hàm này tên là 'login'.
-// Tôi sẽ sử dụng tên hàm mới nhất chúng ta đã thống nhất: getLoginPage và postLoginUser.
 router.get("/login", pageController.getLoginPage);
 
 // Route để xử lý dữ liệu POST Đăng nhập và thực hiện Phân quyền
@@ -30,10 +43,13 @@ router.post("/login", pageController.postLoginUser);
 // =================================================================
 
 // Route để hiển thị form Đăng kí
-// ĐÃ SỬA: Loại bỏ route GET '/signup' bị lặp ở trên
 router.get("/signup", pageController.getSignupPage);
 
 // Route để xử lý dữ liệu POST Đăng kí
 router.post("/signup", pageController.postRegisterUser);
+// =================================================================
+// 4. ROUTES DĂNG XUẤT (Logout)
+// =================================================================
+router.get("/logout", pageController.logoutUser);
 
 module.exports = router;

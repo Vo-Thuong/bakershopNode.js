@@ -6,11 +6,24 @@ const mongoose = require("mongoose");
 const session = require("express-session");
 
 const pageRoutes = require("./routes/pageRoutes");
-const adminRoutes = require("./routes/adminRoutes"); // <-- 1. THÊM IMPORT ADMIN ROUTES
+const adminRoutes = require("./routes/adminRoutes");
+const flash = require("connect-flash");
+const flashMessagesMiddleware = require("./middleware/flashMessagesMiddleware");
+const authMiddleware = require("./middleware/authMiddleware");
 
 const app = express();
 const PORT = 3000;
 
+app.use(
+  session({
+    secret: "your_secret_key",
+    resave: false,
+    saveUninitialized: true,
+  })
+);
+app.use(flash());
+
+app.use(flashMessagesMiddleware);
 // Kết nối MongoDB (OK)
 mongoose
   .connect("mongodb://127.0.0.1:27017/banhang")
@@ -50,4 +63,3 @@ app.use("/", pageRoutes);
 app.listen(PORT, () => {
   console.log(`Server chạy tại http://localhost:${PORT}`);
 });
-// HẾT FILE APP.JS
