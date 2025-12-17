@@ -1,38 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BetaDesign</title>
-    <link
-      href="http://fonts.googleapis.com/css?family=Dosis:300,400"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      href="http://fonts.googleapis.com/css?family=Open+Sans:400,300"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css"
-    />
-    <link rel="stylesheet" href="assets/dest/css/font-awesome.min.css" />
-    <link
-      rel="stylesheet"
-      href="assets/dest/vendors/colorbox/example3/colorbox.css"
-    />
-    <link rel="stylesheet" title="style" href="assets/dest/css/style.css" />
-    <link rel="stylesheet" href="assets/dest/css/animate.css" />
-    <link
-      rel="stylesheet"
-      title="style"
-      href="assets/dest/css/huong-style.css"
-    />
-  </head>
-  <body>
-    <%- include('partials/header') %>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetaDesign</title>
+  <link href="http://fonts.googleapis.com/css?family=Dosis:300,400" rel="stylesheet" type="text/css" />
+  <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/dest/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="assets/dest/vendors/colorbox/example3/colorbox.css" />
+  <link rel="stylesheet" title="style" href="assets/dest/css/style.css" />
+  <link rel="stylesheet" href="assets/dest/css/animate.css" />
+  <link rel="stylesheet" title="style" href="assets/dest/css/huong-style.css" />
+</head>
+
+<body>
+  <%- include('partials/header') %>
     <div class="inner-header">
       <div class="container">
         <div class="pull-left">
@@ -60,22 +44,11 @@
               </div>
               <div class="form-block">
                 <label for="your_last_name">Fullname*</label>
-                <input
-                  type="text"
-                  id="your_last_name"
-                  name="fullname"
-                  required
-                />
+                <input type="text" id="your_last_name" name="fullname" required />
               </div>
               <div class="form-block">
                 <label for="adress">Address*</label>
-                <input
-                  type="text"
-                  id="adress"
-                  value="Street Address"
-                  name="address"
-                  required
-                />
+                <input type="text" id="adress" value="Street Address" name="address" required />
               </div>
               <div class="form-block">
                 <label for="phone">Phone*</label>
@@ -83,21 +56,11 @@
               </div>
               <div class="form-block">
                 <label for="password_input">Password*</label>
-                <input
-                  type="password"
-                  id="password_input"
-                  name="password"
-                  required
-                />
+                <input type="password" id="password_input" name="password" required />
               </div>
               <div class="form-block">
                 <label for="re_password_input">Re password*</label>
-                <input
-                  type="password"
-                  id="re_password_input"
-                  name="re_password"
-                  required
-                />
+                <input type="password" id="re_password_input" name="re_password" required />
               </div>
               <div class="form-block">
                 <button type="submit" class="btn btn-primary">Register</button>
@@ -109,17 +72,18 @@
       </div>
     </div>
     <%- include('partials/footer') %>
-    <div class="copyright">
-      <div class="container">
-        <p class="pull-left">Privacy policy. (&copy;) 2014</p>
-        <p class="pull-right pay-options">
-          <a href="#"><img src="assets/dest/images/pay/master.jpg" alt="" /></a>
-          <a href="#"><img src="assets/dest/images/pay/pay.jpg" alt="" /></a>
-          <a href="#"><img src="assets/dest/images/pay/visa.jpg" alt="" /></a>
-          <a href="#"><img src="assets/dest/images/pay/paypal.jpg" alt="" /></a>
-        </p>
-        <div class="clearfix"></div>
+      <div class="copyright">
+        <div class="container">
+          <p class="pull-left">Privacy policy. (&copy;) 2014</p>
+          <p class="pull-right pay-options">
+            <a href="#"><img src="assets/dest/images/pay/master.jpg" alt="" /></a>
+            <a href="#"><img src="assets/dest/images/pay/pay.jpg" alt="" /></a>
+            <a href="#"><img src="assets/dest/images/pay/visa.jpg" alt="" /></a>
+            <a href="#"><img src="assets/dest/images/pay/paypal.jpg" alt="" /></a>
+          </p>
+          <div class="clearfix"></div>
+        </div>
       </div>
-    </div>
-  </body>
+</body>
+
 </html>

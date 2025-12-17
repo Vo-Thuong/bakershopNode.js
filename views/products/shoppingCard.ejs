@@ -1,198 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shopping Cart</title>
-    <link
-      href="http://fonts.googleapis.com/css?family=Dosis:300,400"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      href="http://fonts.googleapis.com/css?family=Open+Sans:400,300"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css"
-    />
-    <link rel="stylesheet" href="assets/dest/css/font-awesome.min.css" />
-    <link
-      rel="stylesheet"
-      href="assets/dest/vendors/colorbox/example3/colorbox.css"
-    />
-    <link rel="stylesheet" title="style" href="assets/dest/css/style.css" />
-    <link rel="stylesheet" href="assets/dest/css/animate.css" />
-    <link
-      rel="stylesheet"
-      title="style"
-      href="assets/dest/css/huong-style.css"
-    />
-  </head>
-  <body>
-    <div id="header">
-      <div class="header-top">
-        <div class="container">
-          <div class="pull-left auto-width-left">
-            <ul class="top-menu menu-beta l-inline">
-              <li>
-                <a href="index.html"><i class="fa fa-home"></i> Home</a>
-              </li>
-              <li>
-                <a href="#"><i class="fa fa-sitemap"></i> Sitemap</a>
-              </li>
-            </ul>
-          </div>
-          <div class="pull-right auto-width-right">
-            <ul class="top-details menu-beta l-inline">
-              <li>
-                <a href="#"><i class="fa fa-user"></i> Your Account</a>
-              </li>
-              <li class="hidden-xs">
-                <select name="languages">
-                  <option value="en">English</option>
-                  <option value="ro">Romana</option>
-                  <option value="ru">Rusa</option>
-                </select>
-              </li>
-              <li class="hidden-xs">
-                <select name="currency">
-                  <option value="usd">USD</option>
-                  <option value="eur">EUR</option>
-                  <option value="ron">RON</option>
-                </select>
-              </li>
-            </ul>
-          </div>
-          <div class="clearfix"></div>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart</title>
+  <link href="http://fonts.googleapis.com/css?family=Dosis:300,400" rel="stylesheet" type="text/css" />
+  <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/dest/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="assets/dest/vendors/colorbox/example3/colorbox.css" />
+  <link rel="stylesheet" title="style" href="assets/dest/css/style.css" />
+  <link rel="stylesheet" href="assets/dest/css/animate.css" />
+  <link rel="stylesheet" title="style" href="assets/dest/css/huong-style.css" />
+</head>
+
+<body>
+  <div id="header">
+    <div class="header-top">
+      <div class="container">
+        <div class="pull-left auto-width-left">
+          <ul class="top-menu menu-beta l-inline">
+            <li>
+              <a href="/home"><i class="fa fa-home"></i> Home</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa fa-sitemap"></i> Sitemap</a>
+            </li>
+          </ul>
         </div>
-        <!-- .container -->
+        <div class="pull-right auto-width-right">
+          <ul class="top-details menu-beta l-inline">
+            <li>
+              <a href="#"><i class="fa fa-user"></i> Your Account</a>
+            </li>
+            <li class="hidden-xs">
+              <select name="languages">
+                <option value="en">English</option>
+                <option value="ro">Romana</option>
+                <option value="ru">Rusa</option>
+              </select>
+            </li>
+            <li class="hidden-xs">
+              <select name="currency">
+                <option value="usd">USD</option>
+                <option value="eur">EUR</option>
+                <option value="ron">RON</option>
+              </select>
+            </li>
+          </ul>
+        </div>
+        <div class="clearfix"></div>
       </div>
-      <!-- .header-top -->
-      <div class="header-body">
-        <div class="container beta-relative">
-          <div class="pull-left">
-            <a href="index.html" id="logo"
-              ><img src="assets/dest/images/logo-cake.png" width="200px" alt=""
-            /></a>
+      <!-- .container -->
+    </div>
+    <!-- .header-top -->
+    <div class="header-body">
+      <div class="container beta-relative">
+        <div class="pull-left">
+          <a href="index.html" id="logo"><img src="assets/dest/images/logo-cake.png" width="200px" alt="" /></a>
+        </div>
+        <div class="pull-right beta-components space-left ov">
+          <div class="space10">&nbsp;</div>
+          <div class="beta-comp">
+            <form role="search" method="get" id="searchform" action="/">
+              <input type="text" value="" name="s" id="s" placeholder="Search entire store here..." />
+              <button class="fa fa-search" type="submit" id="searchsubmit"></button>
+            </form>
           </div>
-          <div class="pull-right beta-components space-left ov">
-            <div class="space10">&nbsp;</div>
-            <div class="beta-comp">
-              <form role="search" method="get" id="searchform" action="/">
-                <input
-                  type="text"
-                  value=""
-                  name="s"
-                  id="s"
-                  placeholder="Search entire store here..."
-                />
-                <button
-                  class="fa fa-search"
-                  type="submit"
-                  id="searchsubmit"
-                ></button>
-              </form>
-            </div>
 
-            <div class="beta-comp">
-              <div class="cart">
-                <div class="beta-select">
-                  <i class="fa fa-shopping-cart"></i> Cart (empty)
+          <div class="beta-comp">
+            <div class="cart">
+              <div class="beta-select">
+                <i class="fa fa-shopping-cart"></i>
+                Giỏ hàng (<%= session.shoppingCard ? session.shoppingCard.length : 'Trống' %>)
                   <i class="fa fa-chevron-down"></i>
-                </div>
-                <div class="beta-dropdown cart-body">
-                  <div class="cart-item">
-                    <a class="cart-item-edit" href="#"
-                      ><i class="fa fa-pencil"></i
-                    ></a>
-                    <a class="cart-item-delete" href="#"
-                      ><i class="fa fa-times"></i
-                    ></a>
-                    <div class="media">
-                      <a class="pull-left" href="#"
-                        ><img
-                          src="assets/dest/images/products/cart/1.png"
-                          alt=""
-                      /></a>
-                      <div class="media-body">
-                        <span class="cart-item-title">Sample Woman Top</span>
-                        <span class="cart-item-options"
-                          >Size: XS; Colar: Navy</span
-                        >
-                        <span class="cart-item-amount"
-                          >1*<span>$49.50</span></span
-                        >
+              </div>
+
+              <div class="beta-dropdown cart-body">
+                <% if (session.shoppingCard && session.shoppingCard.length> 0) { %>
+
+                  <% session.shoppingCard.forEach(function(item) { %>
+                    <div class="cart-item">
+                      <div class="media">
+                        <a class="pull-right" href="/removeCardItem/<%= item._id %>"
+                          style="color: red; margin-left: 5px;"><i class="fa fa-times"></i></a>
+
+                        <a class="pull-left" href="/detailProduct?id=<%= item._id %>">
+                          <img src="<%= item.anh %>" alt="<%= item.ten %>"
+                            style="width: 50px; height: 50px; object-fit: cover;" />
+                        </a>
+                        <div class="media-body">
+                          <span class="cart-item-title" style="font-weight: bold; display: block;">
+                            <%= item.ten %>
+                          </span>
+                          <span class="cart-item-amount">
+                            <%= item.quantity %> * <span>$<%= item.gia.toLocaleString() %></span>
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                    <% }); %>
 
-                  <div class="cart-item">
-                    <a class="cart-item-edit" href="#"
-                      ><i class="fa fa-pencil"></i
-                    ></a>
-                    <a class="cart-item-delete" href="#"
-                      ><i class="fa fa-times"></i
-                    ></a>
-                    <div class="media">
-                      <a class="pull-left" href="#"
-                        ><img
-                          src="assets/dest/images/products/cart/2.png"
-                          alt=""
-                      /></a>
-                      <div class="media-body">
-                        <span class="cart-item-title">Sample Woman Top</span>
-                        <span class="cart-item-options"
-                          >Size: XS; Colar: Navy</span
-                        >
-                        <span class="cart-item-amount"
-                          >1*<span>$49.50</span></span
-                        >
+                      <div class="cart-caption">
+                        <div class="cart-total text-right">
+                          <% let total=session.shoppingCard.reduce((sum, item)=> sum + (item.gia * item.quantity), 0);
+                            %>
+                            Tổng tiền: <span class="cart-total-value">$<%= total.toLocaleString() %></span>
+                        </div>
+                        <div class="clearfix"></div>
+
+                        <div class="center">
+                          <div class="space10">&nbsp;</div>
+                          <a href="/shoppingCard" class="beta-btn primary text-center">
+                            Xem giỏ hàng <i class="fa fa-chevron-right"></i>
+                          </a>
+                        </div>
                       </div>
-                    </div>
-                  </div>
 
-                  <div class="cart-item">
-                    <a class="cart-item-edit" href="#"
-                      ><i class="fa fa-pencil"></i
-                    ></a>
-                    <a class="cart-item-delete" href="#"
-                      ><i class="fa fa-times"></i
-                    ></a>
-                    <div class="media">
-                      <a class="pull-left" href="#"
-                        ><img
-                          src="assets/dest/images/products/cart/3.png"
-                          alt=""
-                      /></a>
-                      <div class="media-body">
-                        <span class="cart-item-title">Sample Woman Top</span>
-                        <span class="cart-item-options"
-                          >Size: XS; Colar: Navy</span
-                        >
-                        <span class="cart-item-amount"
-                          >1*<span>$49.50</span></span
-                        >
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="cart-caption">
-                    <div class="cart-total text-right">
-                      Subtotal: <span class="cart-total-value">$34.55</span>
-                    </div>
-                    <div class="clearfix"></div>
-
-                    <div class="center">
-                      <div class="space10">&nbsp;</div>
-                      <a href="#" class="beta-btn primary text-center"
-                        >Checkout <i class="fa fa-chevron-right"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
+                      <% } else { %>
+                        <div class="cart-item text-center">Giỏ hàng đang trống</div>
+                        <% } %>
               </div>
               <!-- .cart -->
             </div>
@@ -204,10 +132,8 @@
       <!-- .header-body -->
       <div class="header-bottom">
         <div class="container">
-          <a class="visible-xs beta-menu-toggle pull-right" href="#"
-            ><span class="beta-menu-toggle-text">Menu</span>
-            <i class="fa fa-bars"></i
-          ></a>
+          <a class="visible-xs beta-menu-toggle pull-right" href="#"><span class="beta-menu-toggle-text">Menu</span>
+            <i class="fa fa-bars"></i></a>
           <div class="visible-xs clearfix"></div>
           <nav class="main-menu">
             <ul class="l-inline ov">
@@ -254,14 +180,10 @@
                     <a href="#">Portfolio type B</a>
                     <ul class="sub-menu">
                       <li>
-                        <a href="portfolio_3col.html"
-                          >Portfolio B - 3 Columns</a
-                        >
+                        <a href="portfolio_3col.html">Portfolio B - 3 Columns</a>
                       </li>
                       <li>
-                        <a href="portfolio_4col.html"
-                          >Portfolio B - 4 Columns</a
-                        >
+                        <a href="portfolio_4col.html">Portfolio B - 4 Columns</a>
                       </li>
                     </ul>
                   </li>
@@ -275,19 +197,13 @@
                     <a href="blog_fullwidth_1col.html">Blog Full Width</a>
                     <ul class="sub-menu">
                       <li>
-                        <a href="blog_fullwidth_2col.html"
-                          >Blog Full Width - 2 Columns</a
-                        >
+                        <a href="blog_fullwidth_2col.html">Blog Full Width - 2 Columns</a>
                       </li>
                       <li>
-                        <a href="blog_fullwidth_3col.html"
-                          >Blog Full Width - 3 Columns</a
-                        >
+                        <a href="blog_fullwidth_3col.html">Blog Full Width - 3 Columns</a>
                       </li>
                       <li>
-                        <a href="blog_fullwidth_4col.html"
-                          >Blog Full Width - 4 Columns</a
-                        >
+                        <a href="blog_fullwidth_4col.html">Blog Full Width - 4 Columns</a>
                       </li>
                     </ul>
                   </li>
@@ -295,14 +211,10 @@
                     <a href="#">Blog Type A</a>
                     <ul class="sub-menu">
                       <li>
-                        <a href="blog_with_sidebarleft_type_a.html"
-                          >Blog A - Left Sidebar</a
-                        >
+                        <a href="blog_with_sidebarleft_type_a.html">Blog A - Left Sidebar</a>
                       </li>
                       <li>
-                        <a href="blog_with_sidebarright_type_a.html"
-                          >Blog A - Right Sidebar</a
-                        >
+                        <a href="blog_with_sidebarright_type_a.html">Blog A - Right Sidebar</a>
                       </li>
                     </ul>
                   </li>
@@ -313,14 +225,10 @@
                     <a href="#">Blog Type C</a>
                     <ul class="sub-menu">
                       <li>
-                        <a href="blog_with_sidebarleft_type_c.html"
-                          >Blog C - Left Sidebar</a
-                        >
+                        <a href="blog_with_sidebarleft_type_c.html">Blog C - Left Sidebar</a>
                       </li>
                       <li>
-                        <a href="blog_with_sidebarleft_type_c_2cols.html"
-                          >Blog C - 2 Columns</a
-                        >
+                        <a href="blog_with_sidebarleft_type_c_2cols.html">Blog C - 2 Columns</a>
                       </li>
                     </ul>
                   </li>
@@ -331,14 +239,10 @@
                     <a href="#">Blog Type E</a>
                     <ul class="sub-menu">
                       <li>
-                        <a href="blog_with_sidebarleft_type_e.html"
-                          >Blog E - Left Sidebar</a
-                        >
+                        <a href="blog_with_sidebarleft_type_e.html">Blog E - Left Sidebar</a>
                       </li>
                       <li>
-                        <a href="blog_with_2sidebars_type_e.html"
-                          >Blog E - 2 Sidebars</a
-                        >
+                        <a href="blog_with_2sidebars_type_e.html">Blog E - 2 Sidebars</a>
                       </li>
                     </ul>
                   </li>
@@ -349,9 +253,7 @@
                         <a href="single_type_image.html">Single Post Image</a>
                       </li>
                       <li>
-                        <a href="single_type_gallery.html"
-                          >Single Post Gallery</a
-                        >
+                        <a href="single_type_gallery.html">Single Post Gallery</a>
                       </li>
                       <li>
                         <a href="single_type_video.html">Single Post Video</a>
@@ -360,9 +262,7 @@
                         <a href="single_type_audio.html">Single Post Audio</a>
                       </li>
                       <li>
-                        <a href="single_type_slideshow.html"
-                          >Single Post Slideshow</a
-                        >
+                        <a href="single_type_slideshow.html">Single Post Slideshow</a>
                       </li>
                       <li>
                         <a href="single_type_quote.html">Single Post Quote</a>
@@ -413,101 +313,98 @@
         <div class="table-responsive">
           <!-- Shop Products Table -->
           <table class="shop_table beta-shopping-cart-table" cellspacing="0">
-                            <thead>
-                                <tr>
-                                    <th class="product-name">Product</th>
-                                    <th class="product-price">Price</th>
-                                    <th class="product-status">Status</th>
-                                    <th class="product-quantity">Qty.</th>
-                                    <th class="product-subtotal">Total</th>
-                                    <th class="product-remove">Remove</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                
-                            <% if (cardItems.length > 0) { %>
-                                <% cardItems.forEach(function(item) { %>
-                                    <tr class="cart_item">
-                                        <td class="product-name">
-                                            <div class="media">
-                                                <img
-                                                    class="pull-left"
-                                                    src="<%= item.anh %>" 
-                                                    alt="<%= item.ten %>"
-                                                    style="
+            <thead>
+              <tr>
+                <th class="product-name">Product</th>
+                <th class="product-price">Price</th>
+                <th class="product-status">Status</th>
+                <th class="product-quantity">Qty.</th>
+                <th class="product-subtotal">Total</th>
+                <th class="product-remove">Remove</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <% if (cardItems.length> 0) { %>
+                <% cardItems.forEach(function(item) { %>
+                  <tr class="cart_item">
+                    <td class="product-name">
+                      <div class="media">
+                        <img class="pull-left" src="<%= item.anh %>" alt="<%= item.ten %>" style="
                                                         width: 100%;
                                                         max-width: 100px;
                                                         height: 100px;
                                                         object-fit: cover;
-                                                    "
-                                                />
-                                                <div class="media-body">
-                                                    <p class="font-large table-title"><%= item.ten %></p>
-                                                    <p class="table-option">Color: Red</p>
-                                                    <p class="table-option">Size: M</p>
-                                                    <a class="table-edit" href="#">Edit</a>
-                                                </div>
-                                            </div>
-                                        </td>
+                                                    " />
+                        <div class="media-body">
+                          <p class="font-large table-title">
+                            <%= item.ten %>
+                          </p>
+                          <p class="table-option">Color: Red</p>
+                          <p class="table-option">Size: M</p>
+                          <a class="table-edit" href="#">Edit</a>
+                        </div>
+                      </div>
+                    </td>
 
-                                        <td class="product-price">
-                                            <span class="amount">$<%= (item.gia || 0).toFixed(2) %></span>
-                                        </td>
+                    <td class="product-price">
+                      <span class="amount">$<%= (item.gia || 0).toFixed(2) %></span>
+                    </td>
 
-                                        <td class="product-status">In Stock</td>
+                    <td class="product-status">In Stock</td>
 
-                                        <td class="product-quantity">
-                                            <select name="product-qty" id="product-qty">
-                                                <% for(let i=1; i<=10; i++) { %>
-                                                    <option value="<%= i %>" <%= (item.quantity === i) ? 'selected' : '' %>>
-                                                        <%= i %>
-                                                    </option>
-                                                <% } %>
-                                            </select>
-                                        </td>
+                    <td class="product-quantity">
+                      <select name="product-qty" id="product-qty">
+                        <% for(let i=1; i<=10; i++) { %>
+                          <option value="<%= i %>" <%=(item.quantity===i) ? 'selected' : '' %>>
+                            <%= i %>
+                          </option>
+                          <% } %>
+                      </select>
+                    </td>
 
-                                        <td class="product-subtotal">
-                                            <span class="amount">$<%= ((item.gia || 0) * (item.quantity || 1)).toFixed(2) %></span>
-                                        </td>
+                    <td class="product-subtotal">
+                      <span class="amount">$<%= ((item.gia || 0) * (item.quantity || 1)).toFixed(2) %></span>
+                    </td>
 
-                                        <td class="product-remove">
-                                            <a href="/removeCardItem/<%= item._id %>" class="remove" title="Remove this item">
-                                                <i class="fa fa-trash-o"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                <% }); %>
-                            <% } else { %>
-                                <tr>
-                                    <td colspan="6" style="text-align: center; padding: 30px;">
-                                        Giỏ hàng của bạn hiện đang trống.
-                                    </td>
-                                </tr>
-                            <% } %>
-                            
-                            </tbody>
+                    <td class="product-remove">
+                      <a href="/removeCardItem/<%= item._id %>" class="remove" title="Remove this item">
+                        <i class="fa fa-trash-o"></i>
+                      </a>
+                    </td>
+                  </tr>
+                  <% }); %>
+                    <% } else { %>
+                      <tr>
+                        <td colspan="6" style="text-align: center; padding: 30px;">
+                          Giỏ hàng của bạn hiện đang trống.
+                        </td>
+                      </tr>
+                      <% } %>
 
-                            <tfoot>
-                                <tr>
-                                    <td colspan="6" class="actions">
-                                        <div class="coupon">
-                                            <label for="coupon_code">Coupon</label>
-                                            <input type="text" name="coupon_code" value="" placeholder="Coupon code" />
-                                            <button type="submit" class="beta-btn primary" name="apply_coupon">
-                                                Apply Coupon <i class="fa fa-chevron-right"></i>
-                                            </button>
-                                        </div>
+            </tbody>
 
-                                        <button type="submit" class="beta-btn primary" name="update_cart">
-                                            Update Cart <i class="fa fa-chevron-right"></i>
-                                        </button>
-                                        <button type="submit" class="beta-btn primary" name="proceed">
-                                            Proceed to Checkout <i class="fa fa-chevron-right"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                            </tfoot>
-                        </table>
+            <tfoot>
+              <tr>
+                <td colspan="6" class="actions">
+                  <div class="coupon">
+                    <label for="coupon_code">Coupon</label>
+                    <input type="text" name="coupon_code" value="" placeholder="Coupon code" />
+                    <button type="submit" class="beta-btn primary" name="apply_coupon">
+                      Apply Coupon <i class="fa fa-chevron-right"></i>
+                    </button>
+                  </div>
+
+                  <button type="submit" class="beta-btn primary" name="update_cart">
+                    Update Cart <i class="fa fa-chevron-right"></i>
+                  </button>
+                  <button type="submit" class="beta-btn primary" name="proceed">
+                    Proceed to Checkout <i class="fa fa-chevron-right"></i>
+                  </button>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
 
           <!-- End of Shop Table Products -->
         </div>
@@ -516,20 +413,13 @@
         <div class="cart-collaterals">
           <form class="shipping_calculator pull-left" action="#" method="post">
             <h2>
-              <a href="#" class="shipping-calculator-button"
-                >Calculate Shipping <span>↓</span></a
-              >
+              <a href="#" class="shipping-calculator-button">Calculate Shipping <span>↓</span></a>
             </h2>
 
             <section class="shipping-calculator-form" style="display: none">
               <p class="form-row form-row-wide">
-                <select
-                  name="calc_shipping_country"
-                  id="calc_shipping_country"
-                  class="country_to_state"
-                  style="padding: 10px"
-                  rel="calc_shipping_state"
-                >
+                <select name="calc_shipping_country" id="calc_shipping_country" class="country_to_state"
+                  style="padding: 10px" rel="calc_shipping_state">
                   <option value="">Select a country…</option>
                   <option value="AX">Åland Islands</option>
                   <option value="AF">Afghanistan</option>
@@ -781,30 +671,14 @@
               </p>
 
               <p class="form-row form-row-wide">
-                <input
-                  type="hidden"
-                  name="calc_shipping_state"
-                  id="calc_shipping_state"
-                  placeholder="State / county"
-                />
+                <input type="hidden" name="calc_shipping_state" id="calc_shipping_state" placeholder="State / county" />
               </p>
               <p class="form-row form-row-wide">
-                <input
-                  type="text"
-                  class="input-text"
-                  value=""
-                  placeholder="Postcode / Zip"
-                  name="calc_shipping_postcode"
-                  id="calc_shipping_postcode"
-                />
+                <input type="text" class="input-text" value="" placeholder="Postcode / Zip"
+                  name="calc_shipping_postcode" id="calc_shipping_postcode" />
               </p>
               <p>
-                <button
-                  type="submit"
-                  name="calc_shipping"
-                  value="1"
-                  class="beta-btn primary pull-right"
-                >
+                <button type="submit" name="calc_shipping" value="1" class="beta-btn primary pull-right">
                   Update Totals
                 </button>
               </p>
@@ -841,7 +715,9 @@
           <div class="col-sm-3">
             <div class="widget">
               <h4 class="widget-title">Instagram Feed</h4>
-              <div id="beta-instagram-feed"><div></div></div>
+              <div id="beta-instagram-feed">
+                <div></div>
+              </div>
             </div>
           </div>
           <div class="col-sm-2">
@@ -850,34 +726,22 @@
               <div>
                 <ul>
                   <li>
-                    <a href="blog_fullwidth_3col.html"
-                      ><i class="fa fa-chevron-right"></i> Web Design</a
-                    >
+                    <a href="blog_fullwidth_3col.html"><i class="fa fa-chevron-right"></i> Web Design</a>
                   </li>
                   <li>
-                    <a href="blog_fullwidth_3col.html"
-                      ><i class="fa fa-chevron-right"></i> Web development</a
-                    >
+                    <a href="blog_fullwidth_3col.html"><i class="fa fa-chevron-right"></i> Web development</a>
                   </li>
                   <li>
-                    <a href="blog_fullwidth_3col.html"
-                      ><i class="fa fa-chevron-right"></i> Marketing</a
-                    >
+                    <a href="blog_fullwidth_3col.html"><i class="fa fa-chevron-right"></i> Marketing</a>
                   </li>
                   <li>
-                    <a href="blog_fullwidth_3col.html"
-                      ><i class="fa fa-chevron-right"></i> Tips</a
-                    >
+                    <a href="blog_fullwidth_3col.html"><i class="fa fa-chevron-right"></i> Tips</a>
                   </li>
                   <li>
-                    <a href="blog_fullwidth_3col.html"
-                      ><i class="fa fa-chevron-right"></i> Resources</a
-                    >
+                    <a href="blog_fullwidth_3col.html"><i class="fa fa-chevron-right"></i> Resources</a>
                   </li>
                   <li>
-                    <a href="blog_fullwidth_3col.html"
-                      ><i class="fa fa-chevron-right"></i> Illustrations</a
-                    >
+                    <a href="blog_fullwidth_3col.html"><i class="fa fa-chevron-right"></i> Illustrations</a>
                   </li>
                 </ul>
               </div>
@@ -991,5 +855,6 @@
         });
       });
     </script>
-  </body>
+</body>
+
 </html>

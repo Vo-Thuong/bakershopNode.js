@@ -1,29 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= pageTitle %></title>
-    <link
-      rel="stylesheet"
-      href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css"
-    />
-    <link rel="stylesheet" href="assets/dest/css/font-awesome.min.css" />
-    <link rel="stylesheet" title="style" href="assets/dest/css/style.css" />
 
-    <link rel="stylesheet" href="assets/dest/css/admin-style.css" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>
+    <%= pageTitle %>
+  </title>
+  <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/dest/css/font-awesome.min.css" />
+  <link rel="stylesheet" title="style" href="assets/dest/css/style.css" />
 
-    <style>
-      /* Có thể xóa phần <style> này nếu bạn đã chuyển hết vào admin-style.css */
-      .admin-container {
-        padding: 20px;
-      }
-      /* ... */
-    </style>
-  </head>
-  <body>
-    <div id="header">
-      <!-- <div class="header-top">
+  <link rel="stylesheet" href="assets/dest/css/admin-style.css" />
+
+  <style>
+    /* Có thể xóa phần <style> này nếu bạn đã chuyển hết vào admin-style.css */
+    .admin-container {
+      padding: 20px;
+    }
+
+    /* ... */
+  </style>
+</head>
+
+<body>
+  <div id="header">
+    <!-- <div class="header-top">
         <div class="container">
           <div class="pull-left auto-width-left">
             <ul class="top-menu menu-beta l-inline">
@@ -50,265 +52,210 @@
           <div class="clearfix"></div>
         </div>
       </div> -->
-      <!-- .header-top -->
-      <div class="header-body">
-        <div class="container beta-relative">
-          <div class="pull-left">
-            <a href="/" id="logo"
-              ><img
-                src="/assets/dest/images/logo-cake.png"
-                width="200px"
-                alt=""
-            /></a>
+    <!-- .header-top -->
+    <div class="header-body">
+      <div class="container beta-relative">
+        <div class="pull-left">
+          <a href="/" id="logo"><img src="/assets/dest/images/logo-cake.png" width="200px" alt="" /></a>
+        </div>
+        <div class="pull-right beta-components space-left ov">
+          <div class="space10">&nbsp;</div>
+          <div class="beta-comp">
+            <form role="search" method="get" id="searchform" action="/">
+              <input type="text" value="" name="s" id="s" placeholder="Nhập từ khóa..." />
+              <button class="fa fa-search" type="submit" id="searchsubmit"></button>
+            </form>
           </div>
-          <div class="pull-right beta-components space-left ov">
-            <div class="space10">&nbsp;</div>
-            <div class="beta-comp">
-              <form role="search" method="get" id="searchform" action="/">
-                <input
-                  type="text"
-                  value=""
-                  name="s"
-                  id="s"
-                  placeholder="Nhập từ khóa..."
-                />
-                <button
-                  class="fa fa-search"
-                  type="submit"
-                  id="searchsubmit"
-                ></button>
-              </form>
-            </div>
 
-            <div class="beta-comp">
-              <div class="cart">
-                <div class="beta-select">
-                  <i class="fa fa-shopping-cart"></i> Giỏ hàng (Trống)
-                  <i class="fa fa-chevron-down"></i>
+          <div class="beta-comp">
+            <div class="cart">
+              <div class="beta-select">
+                <i class="fa fa-shopping-cart"></i> Giỏ hàng (Trống)
+                <i class="fa fa-chevron-down"></i>
+              </div>
+              <div class="beta-dropdown cart-body">
+                <div class="cart-item">
+                  <div class="media">
+                    <a class="pull-left" href="#"><img src="/assets/dest/images/products/cart/1.png" alt="" /></a>
+                    <div class="media-body">
+                      <span class="cart-item-title">Sample Woman Top</span>
+                      <span class="cart-item-options">Size: XS; Colar: Navy</span>
+                      <span class="cart-item-amount">1*<span>$49.50</span></span>
+                    </div>
+                  </div>
                 </div>
-                <div class="beta-dropdown cart-body">
-                  <div class="cart-item">
-                    <div class="media">
-                      <a class="pull-left" href="#"
-                        ><img
-                          src="/assets/dest/images/products/cart/1.png"
-                          alt=""
-                      /></a>
-                      <div class="media-body">
-                        <span class="cart-item-title">Sample Woman Top</span>
-                        <span class="cart-item-options"
-                          >Size: XS; Colar: Navy</span
-                        >
-                        <span class="cart-item-amount"
-                          >1*<span>$49.50</span></span
-                        >
-                      </div>
+
+                <div class="cart-item">
+                  <div class="media">
+                    <a class="pull-left" href="#"><img src="/assets/dest/images/products/cart/2.png" alt="" /></a>
+                    <div class="media-body">
+                      <span class="cart-item-title">Sample Woman Top</span>
+                      <span class="cart-item-options">Size: XS; Colar: Navy</span>
+                      <span class="cart-item-amount">1*<span>$49.50</span></span>
                     </div>
                   </div>
+                </div>
 
-                  <div class="cart-item">
-                    <div class="media">
-                      <a class="pull-left" href="#"
-                        ><img
-                          src="/assets/dest/images/products/cart/2.png"
-                          alt=""
-                      /></a>
-                      <div class="media-body">
-                        <span class="cart-item-title">Sample Woman Top</span>
-                        <span class="cart-item-options"
-                          >Size: XS; Colar: Navy</span
-                        >
-                        <span class="cart-item-amount"
-                          >1*<span>$49.50</span></span
-                        >
-                      </div>
+                <div class="cart-item">
+                  <div class="media">
+                    <a class="pull-left" href="#"><img src="/assets/dest/images/products/cart/3.png" alt="" /></a>
+                    <div class="media-body">
+                      <span class="cart-item-title">Sample Woman Top</span>
+                      <span class="cart-item-options">Size: XS; Colar: Navy</span>
+                      <span class="cart-item-amount">1*<span>$49.50</span></span>
                     </div>
                   </div>
+                </div>
 
-                  <div class="cart-item">
-                    <div class="media">
-                      <a class="pull-left" href="#"
-                        ><img
-                          src="/assets/dest/images/products/cart/3.png"
-                          alt=""
-                      /></a>
-                      <div class="media-body">
-                        <span class="cart-item-title">Sample Woman Top</span>
-                        <span class="cart-item-options"
-                          >Size: XS; Colar: Navy</span
-                        >
-                        <span class="cart-item-amount"
-                          >1*<span>$49.50</span></span
-                        >
-                      </div>
-                    </div>
+                <div class="cart-caption">
+                  <div class="cart-total text-right">
+                    Tổng tiền: <span class="cart-total-value">$34.55</span>
                   </div>
+                  <div class="clearfix"></div>
 
-                  <div class="cart-caption">
-                    <div class="cart-total text-right">
-                      Tổng tiền: <span class="cart-total-value">$34.55</span>
-                    </div>
-                    <div class="clearfix"></div>
-
-                    <div class="center">
-                      <div class="space10">&nbsp;</div>
-                      <a
-                        href="checkout.html"
-                        class="beta-btn primary text-center"
-                        >Đặt hàng <i class="fa fa-chevron-right"></i
-                      ></a>
-                    </div>
+                  <div class="center">
+                    <div class="space10">&nbsp;</div>
+                    <a href="checkout.html" class="beta-btn primary text-center">Đặt hàng <i
+                        class="fa fa-chevron-right"></i></a>
                   </div>
                 </div>
               </div>
-              <!-- .cart -->
             </div>
+            <!-- .cart -->
           </div>
-          <div class="clearfix"></div>
         </div>
-        <!-- .container -->
+        <div class="clearfix"></div>
       </div>
-      <!-- .header-body -->
-      <div class="header-bottom" style="background-color: #0277b8">
-        <div class="container">
-          <a class="visible-xs beta-menu-toggle pull-right" href="#"
-            ><span class="beta-menu-toggle-text">Menu</span>
-            <i class="fa fa-bars"></i
-          ></a>
-          <div class="visible-xs clearfix"></div>
-          <nav class="main-menu">
-            <ul class="l-inline ov">
-              <li><a href="/">Trang chủ</a></li>
-              <li>
-                <a href="#">Sản phẩm</a>
-                <ul class="sub-menu">
-                  <li><a href="product_type.html">Sản phẩm 1</a></li>
-                  <li><a href="product_type.html">Sản phẩm 2</a></li>
-                  <li><a href="product_type.html">Sản phẩm 4</a></li>
-                </ul>
-              </li>
-              <li><a href="/about">Giới thiệu</a></li>
-              <li><a href="/contact">Liên hệ</a></li>
-            </ul>
-            <div class="clearfix"></div>
-          </nav>
-        </div>
-        <!-- .container -->
-      </div>
-      <!-- .header-bottom -->
+      <!-- .container -->
     </div>
-    <!-- #header -->
+    <!-- .header-body -->
+    <div class="header-bottom" style="background-color: #0277b8">
+      <div class="container">
+        <a class="visible-xs beta-menu-toggle pull-right" href="#"><span class="beta-menu-toggle-text">Menu</span>
+          <i class="fa fa-bars"></i></a>
+        <div class="visible-xs clearfix"></div>
+        <nav class="main-menu">
+          <ul class="l-inline ov">
+            <li><a href="/">Trang chủ</a></li>
+            <li>
+              <a href="#">Sản phẩm</a>
+              <ul class="sub-menu">
+                <li><a href="product_type.html">Sản phẩm 1</a></li>
+                <li><a href="product_type.html">Sản phẩm 2</a></li>
+                <li><a href="product_type.html">Sản phẩm 4</a></li>
+              </ul>
+            </li>
+            <li><a href="/about">Giới thiệu</a></li>
+            <li><a href="/contact">Liên hệ</a></li>
+          </ul>
+          <div class="clearfix"></div>
+        </nav>
+      </div>
+      <!-- .container -->
+    </div>
+    <!-- .header-bottom -->
+  </div>
+  <!-- #header -->
 
-    <button id="sortButton" class="btn btn-default" style="margin-bottom: 20px">
-      Sắp xếp theo tên: asc
-    </button>
-    <div class="container admin-container">
-      <form
-        action="/admin/products/add"
-        method="post"
-        enctype="multipart/form-data"
-        class="form-inline"
-        style="margin-bottom: 20px; border: 1px solid #ddd; padding: 15px"
-      >
-        <div class="form-group" style="margin-right: 10px">
-          <label for="ten">Tên</label>
-          <input
-            type="text"
-            class="form-control"
-            id="ten"
-            name="ten"
-            placeholder="Tên sản phẩm"
-            required
-          />
-        </div>
-        <div class="form-group" style="margin-right: 10px">
-          <label for="gia">Giá</label>
-          <input
-            type="number"
-            class="form-control"
-            id="gia"
-            name="gia"
-            placeholder="Giá"
-            required
-            min="0"
-          />
-        </div>
-        <div class="form-group" style="margin-right: 10px">
-          <label for="anh">Chọn File</label>
-          <input type="file" class="form-control" id="anh" name="anh" />
-        </div>
-        <div class="form-group" style="margin-right: 10px">
-          <label for="mo_ta">Mô tả</label>
-          <input
-            type="text"
-            class="form-control"
-            id="mo_ta"
-            name="mo_ta"
-            placeholder="Mô tả"
-          />
-        </div>
-        <button type="submit" class="btn btn-primary" style="margin-top: 10px">
-          Thêm
-        </button>
-      </form>
+  <div class="gemini-admin-filter" style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+    <label for="sortAdmin" style="font-weight: bold;">Sắp xếp theo:</label>
+    <select id="sortAdmin" class="form-control" style="width: 200px;" onchange="location = this.value;">
+      <option value="/admin?page=1&orderBy=date_desc" <%=orderBy==='date_desc' ? 'selected' : '' %>>Mới nhất</option>
+      <option value="/admin?page=1&orderBy=name_asc" <%=orderBy==='name_asc' ? 'selected' : '' %>>Tên (A-Z)</option>
+      <option value="/admin?page=1&orderBy=price_asc" <%=orderBy==='price_asc' ? 'selected' : '' %>>Giá (Thấp đến Cao)
+      </option>
+    </select>
+  </div>
+  <div class="container admin-container">
+    <form action="/admin/products/add" method="post" enctype="multipart/form-data" class="form-inline"
+      style="margin-bottom: 20px; border: 1px solid #ddd; padding: 15px">
+      <div class="form-group" style="margin-right: 10px">
+        <label for="ten">Tên</label>
+        <input type="text" class="form-control" id="ten" name="ten" placeholder="Tên sản phẩm" required />
+      </div>
+      <div class="form-group" style="margin-right: 10px">
+        <label for="gia">Giá</label>
+        <input type="number" class="form-control" id="gia" name="gia" placeholder="Giá" required min="0" />
+      </div>
+      <div class="form-group" style="margin-right: 10px">
+        <label for="anh">Chọn File</label>
+        <input type="file" class="form-control" id="anh" name="anh" />
+      </div>
+      <div class="form-group" style="margin-right: 10px">
+        <label for="mo_ta">Mô tả</label>
+        <input type="text" class="form-control" id="mo_ta" name="mo_ta" placeholder="Mô tả" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-top: 10px">
+        Thêm
+      </button>
+    </form>
 
-      <table class="table table-bordered table-striped product-table">
-        <thead>
+    <table class="table table-bordered table-striped product-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Ảnh</th>
+          <th>Tên</th>
+          <th>Giá</th>
+          <th>Mô tả</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach(product=> { %>
           <tr>
-            <th>ID</th>
-            <th>Ảnh</th>
-            <th>Tên</th>
-            <th>Giá</th>
-            <th>Mô tả</th>
-            <th>Thao tác</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% products.forEach(product => { %>
-          <tr>
-            <td><%= product._id.toString().substring(0, 4) %>...</td>
             <td>
-              <img
-                src="<%= product.anh %>"
-                alt="Ảnh sản phẩm"
-                style="width: 50px; height: 50px"
-              />
+              <%= product._id.toString().substring(0, 4) %>...
             </td>
-            <td><%= product.ten %></td>
-            <td><%= product.gia %></td>
-            <td><%= product.mo_ta %></td>
+            <td>
+              <img src="<%= product.anh %>" alt="Ảnh sản phẩm" style="width: 50px; height: 50px" />
+            </td>
+            <td>
+              <%= product.ten %>
+            </td>
+            <td>
+              <%= product.gia %>
+            </td>
+            <td>
+              <%= product.mo_ta %>
+            </td>
             <td class="table-actions">
-              <a
-                href="/admin/products/edit/<%= product._id %>"
-                class="btn btn-warning btn-sm"
-                >Sửa
+              <a href="/admin/products/edit/<%= product._id %>" class="btn btn-warning btn-sm">Sửa
               </a>
-              <form
-                action="/admin/products/delete/<%= product._id %>"
-                method="POST"
-                style="display: inline"
-                onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');"
-              >
+              <form action="/admin/products/delete/<%= product._id %>" method="POST" style="display: inline"
+                onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
                 <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
               </form>
             </td>
           </tr>
           <% }); %>
-        </tbody>
-      </table>
+      </tbody>
+    </table>
 
-      <nav>
-        <ul class="pagination">
-          <% for (let i = 1; i <= totalPages; i++) { %>
-          <li class="page-item <%= currentPage === i ? 'active' : '' %>">
-            <a class="page-link" href="/admin?page=<%= i %>"><%= i %></a>
+    <nav>
+      <ul class="pagination">
+        <% for(let i=1; i <=totalPages; i++) { %>
+          <li class="<%= currentPage === i ? 'active' : '' %>">
+            <a href="/admin?page=<%= i %>&orderBy=<%= orderBy %>">
+              <%= i %>
+            </a>
           </li>
           <% } %>
-        </ul>
-      </nav>
-    </div>
-    <%- include('partials/footer') %>
+      </ul>
+    </nav>
+  </div>
+  <%- include('partials/footer') %>
 
     <script src="assets/dest/js/admin.js"></script>
-  </body>
+    <% // Logic tính toán link cho chế độ sắp xếp tiếp theo let nextSort='name_asc' ; let btnText='Sắp xếp: Mới nhất' ;
+      if (orderBy==='date_desc' ) { nextSort='name_asc' ; btnText='Sắp xếp: Mới nhất' ; } else if (orderBy==='name_asc'
+      ) { nextSort='price_asc' ; btnText='Sắp xếp: Tên A-Z' ; } else if (orderBy==='price_asc' ) { nextSort='date_desc'
+      ; btnText='Sắp xếp: Giá Thấp-Cao' ; } %>
+
+      <a href="/?page=<%= currentPage %>&orderBy=<%= nextSort %>" class="btn btn-primary">
+        <i class="fa fa-sort"></i>
+        <%= btnText %> (Bấm để đổi)
+      </a>
+</body>
+
 </html>

@@ -1,46 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Laravel</title>
-    <link
-      href="http://fonts.googleapis.com/css?family=Dosis:300,400"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      href="http://fonts.googleapis.com/css?family=Open+Sans:400,300"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css"
-    />
-    <link rel="stylesheet" href="/assets/dest/css/font-awesome.min.css" />
-    <link
-      rel="stylesheet"
-      href="/assets/dest/vendors/colorbox/example3/colorbox.css"
-    />
-    <link rel="stylesheet" href="/assets/dest/rs-plugin/css/settings.css" />
-    <link rel="stylesheet" href="/assets/dest/rs-plugin/css/responsive.css" />
-    <link rel="stylesheet" title="style" href="/assets/dest/css/style.css" />
-    <link rel="stylesheet" href="/assets/dest/css/animate.css" />
-    <link
-      rel="stylesheet"
-      title="style"
-      href="/assets/dest/css/huong-style.css"
-    />
-  </head>
-  <body>
-    <%- include('../partials/headerUser') %>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laravel</title>
+  <link href="http://fonts.googleapis.com/css?family=Dosis:300,400" rel="stylesheet" type="text/css" />
+  <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/dest/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="/assets/dest/vendors/colorbox/example3/colorbox.css" />
+  <link rel="stylesheet" href="/assets/dest/rs-plugin/css/settings.css" />
+  <link rel="stylesheet" href="/assets/dest/rs-plugin/css/responsive.css" />
+  <link rel="stylesheet" title="style" href="/assets/dest/css/style.css" />
+  <link rel="stylesheet" href="/assets/dest/css/animate.css" />
+  <link rel="stylesheet" title="style" href="/assets/dest/css/huong-style.css" />
+</head>
+
+<body>
+  <%- include('../partials/headerUser') %>
 
     <div class="beta-map">
       <div class="abs-fullwidth beta-map wow flipInX">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3678.0141923553406!2d89.551518!3d22.801938!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ff8ff8ef7ea2b7%3A0x1f1e9fc1cf4bd626!2sPranon+Pvt.+Limited!5e0!3m2!1sen!2s!4v1407828576904"
-        ></iframe>
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3678.0141923553406!2d89.551518!3d22.801938!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ff8ff8ef7ea2b7%3A0x1f1e9fc1cf4bd626!2sPranon+Pvt.+Limited!5e0!3m2!1sen!2s!4v1407828576904"></iframe>
       </div>
     </div>
     <div class="container">
@@ -60,27 +43,16 @@
             <div class="space20">&nbsp;</div>
             <form action="#" method="post" class="contact-form">
               <div class="form-block">
-                <input
-                  name="your-name"
-                  type="text"
-                  placeholder="Your Name (required)"
-                />
+                <input name="your-name" type="text" placeholder="Your Name (required)" />
               </div>
               <div class="form-block">
-                <input
-                  name="your-email"
-                  type="email"
-                  placeholder="Your Email (required)"
-                />
+                <input name="your-email" type="email" placeholder="Your Email (required)" />
               </div>
               <div class="form-block">
                 <input name="your-subject" type="text" placeholder="Subject" />
               </div>
               <div class="form-block">
-                <textarea
-                  name="your-message"
-                  placeholder="Your Message"
-                ></textarea>
+                <textarea name="your-message" placeholder="Your Message"></textarea>
               </div>
               <div class="form-block">
                 <button type="submit" class="beta-btn primary">
@@ -121,5 +93,6 @@
     <!-- .container -->
 
     <%- include('../partials/footer') %>
-  </body>
+</body>
+
 </html>

@@ -1,57 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shop</title>
-    <link
-      href="http://fonts.googleapis.com/css?family=Dosis:300,400"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      href="http://fonts.googleapis.com/css?family=Open+Sans:400,300"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css"
-    />
-    <link rel="stylesheet" href="/assets/dest/css/font-awesome.min.css" />
-    <link
-      rel="stylesheet"
-      href="/assets/dest/vendors/colorbox/example3/colorbox.css"
-    />
-    <link rel="stylesheet" href="/assets/dest/rs-plugin/css/settings.css" />
-    <link rel="stylesheet" href="/assets/dest/rs-plugin/css/responsive.css" />
-    <link rel="stylesheet" title="style" href="/assets/dest/css/style.css" />
-    <link rel="stylesheet" href="/assets/dest/css/animate.css" />
-    <link
-      rel="stylesheet"
-      title="style"
-      href="/assets/dest/css/huong-style.css"
-    />
-  </head>
-  <body>
-    <%- include('../partials/headerUser') %>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop</title>
+  <link href="http://fonts.googleapis.com/css?family=Dosis:300,400" rel="stylesheet" type="text/css" />
+  <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/dest/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="/assets/dest/vendors/colorbox/example3/colorbox.css" />
+  <link rel="stylesheet" href="/assets/dest/rs-plugin/css/settings.css" />
+  <link rel="stylesheet" href="/assets/dest/rs-plugin/css/responsive.css" />
+  <link rel="stylesheet" title="style" href="/assets/dest/css/style.css" />
+  <link rel="stylesheet" href="/assets/dest/css/animate.css" />
+  <link rel="stylesheet" title="style" href="/assets/dest/css/huong-style.css" />
+</head>
+
+<body>
+  <%- include('../partials/headerUser') %>
     <div class="rev-slider">
       <div class="fullwidthbanner-container">
         <div class="fullwidthbanner">
           <div class="bannercontainer">
             <div class="banner">
               <ul>
-                <% slides.forEach((slide, index) => { %>
-                <li data-transition="boxfade" data-slotamount="20">
-                  <img
-                    src="<%= slide.imageSlide %>"
-                    alt="slide <%= index + 1 %>"
-                    data-bgfit="cover"
-                    data-bgposition="center center"
-                    class="rev-slidebg"
-                  />
-                </li>
-                <% }) %>
+                <% slides.forEach((slide, index)=> { %>
+                  <li data-transition="boxfade" data-slotamount="20">
+                    <img src="<%= slide.imageSlide %>" alt="slide <%= index + 1 %>" data-bgfit="cover"
+                      data-bgposition="center center" class="rev-slidebg" />
+                  </li>
+                  <% }) %>
               </ul>
             </div>
           </div>
@@ -61,140 +40,209 @@
       </div>
     </div>
     <!--slider-->
-
-<div class="container">
-  <div id="content" class="space-top-none">
-    <div class="main-content">
-      <div class="space60">&nbsp;</div>
-
-      <div class="row">
-        <div class="col-sm-12">
-          <!-- NEW PRODUCTS -->
-          <div class="beta-products-list">
-    <h4>New Products</h4>
-
-    <div class="beta-products-details">
-      <p class="pull-left"><%= product_count %> styles found</p>
-      <div class="clearfix"></div>
+    <div class="flex-search-filter">
+      <div class="gemini-search-wrapper">
+        <form role="search" method="get" class="gemini-search-form" action="/home">
+          <div class="gemini-search-box">
+            <input type="text" value="<%= typeof searchKeyword !== 'undefined' ? searchKeyword : '' %>" name="s"
+              class="gemini-search-input" placeholder="Tìm kiếm món bánh yêu thích..." />
+            <button type="submit" class="gemini-search-btn">
+              <i class="fa fa-search"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="gemini-filter-container">
+        <h5 class="filter-title">Lọc theo mức giá</h5>
+        <div class="range-slider">
+          <input type="range" id="priceRange" min="0" max="100000" step="1000" value="100000"
+            class="gemini-range-input">
+          <div class="price-labels">
+            <span>0$</span>
+            <span id="priceValue" class="current-price">100,000$</span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="row">
-      <% products.forEach(function(product) { %>
-      <div class="col-sm-3" style="margin-bottom: 30px;"> 
-        <div class="single-item" style="padding: 5px;"> 
-          <% /* if (product.giam_gia && product.giam_gia > 0) { %>
-          <div class="ribbon-wrapper">
-            <div class="ribbon sale">Sale</div>
-          </div>
-          <% } */ %>
+    <div class="row" id="product-list">
+    </div>
+    <div class="container">
+      <div id="content" class="space-top-none">
+        <div class="main-content">
 
-          <div class="single-item-header">
-            <a href="/product/<%= product._id %>">
-              <img
-                src="<%= product.anh %>"
-                alt="<%= product.ten %>"
-                style="
+          <div class="row">
+            <div class="col-sm-12">
+              <!-- NEW PRODUCTS -->
+              <div class="beta-products-list">
+                <h4>New Products</h4>
+
+                <div class="beta-products-details">
+                  <p class="pull-left">
+                    <%= product_count %> styles found
+                  </p>
+                  <div class="clearfix"></div>
+                </div>
+
+                <div class="row" id="product-list">
+                  <% products.forEach(function(product) { %>
+                    <div class="col-sm-3" style="margin-bottom: 30px;">
+                      <div class="single-item" style="padding: 5px;">
+                        <% /* if (product.giam_gia && product.giam_gia> 0) { %>
+                          <div class="ribbon-wrapper">
+                            <div class="ribbon sale">Sale</div>
+                          </div>
+                          <% } */ %>
+
+                            <div class="single-item-header">
+                              <a href="/product/<%= product._id %>">
+                                <img src="<%= product.anh %>" alt="<%= product.ten %>" style="
                   height: 320px; 
                   object-fit: cover;
                   width: 100%; 
                   max-width: 270px;
                   margin-bottom: 10px;
-                "
-              />
-            </a>
-          </div>
-          <div class="single-item-body">
-            <p class="single-item-title"><%= product.ten %></p>
-            <p class="single-item-price">
-              <span>$<%= product.gia.toFixed(2) %></span>
-            </p>
-          </div>
-          <div class="single-item-caption">
-            <a
-              class="add-to-cart pull-left"
-              href="<%= product._id %>"
-            >
-              <i class="fa fa-shopping-cart"></i>
-            </a>
-            <a
-              class="beta-btn primary"
-              href="/detailProduct?id=<%= product._id %>"
-            >
-              Details <i class="fa fa-chevron-right"></i>
-            </a>
-            <div class="clearfix"></div>
-          </div>
-        </div>
-      </div>
-      <% }); %>
-    </div>
-</div>
-          <!-- .beta-products-list -->
+                " />
+                              </a>
+                            </div>
+                            <div class="single-item-body">
+                              <p class="single-item-title">
+                                <%= product.ten %>
+                              </p>
+                              <p class="single-item-price">
+                                <span>$<%= product.gia %></span>
+                              </p>
+                            </div>
+                            <div class="single-item-caption">
+                              <a class="add-to-cart pull-left" href="/shoppingCard/<%= product._id %>">
+                                <i class="fa fa-shopping-cart"></i>
+                              </a>
+                              <a class="beta-btn primary" href="/detailProductUser?id=<%= product._id %>">
+                                Details <i class="fa fa-chevron-right"></i>
+                              </a>
+                              <div class="clearfix"></div>
+                            </div>
+                      </div>
+                    </div>
+                    <% }); %>
+                </div>
+              </div>
+              <!-- .beta-products-list -->
 
-          <div class="space50">&nbsp;</div>
+              <div class="space50">&nbsp;</div>
 
               <!-- TOP PRODUCTS -->
-        <div class="beta-products-list">
-              <h4>Top Products</h4>
+              <div class="beta-products-list">
+                <h4>Top Products</h4>
 
-              <div class="beta-products-details">
-                  <p class="pull-left"><%= top_product_count %> styles found</p> 
+                <div class="beta-products-details">
+                  <p class="pull-left">
+                    <%= top_product_count %> styles found
+                  </p>
                   <div class="clearfix"></div>
-              </div>
-              <div class="row">
+                </div>
+                <div class="row">
                   <% top_products.forEach(function(product) { %>
-                  <div class="col-sm-3" style="margin-bottom: 30px;">
-                    <div class="single-item" style="padding: 10px;"> 
-                    <% /* Logic Ribbon (Sale) */ %>
+                    <div class="col-sm-3" style="margin-bottom: 30px;">
+                      <div class="single-item" style="padding: 10px;">
+                        <% /* Logic Ribbon (Sale) */ %>
 
-                    <div class="single-item-header">
-                        <a href="/product/<%= product._id %>">
-                            <img
-                                src="<%= product.anh %>"
-                                alt="<%= product.ten %>"
-                                style="
+                          <div class="single-item-header">
+                            <a href="/product/<%= product._id %>">
+                              <img src="<%= product.anh %>" alt="<%= product.ten %>" style="
                                     width: 100%;
                                     max-width: 270px;
                                     height: 320px;
                                     object-fit: cover;
                                     margin-bottom: 10px;
-                                "
-                            />
-                        </a>
+                                " />
+                            </a>
+                          </div>
+                          <div class="single-item-body">
+                            <p class="single-item-title">
+                              <%= product.ten %>
+                            </p>
+                            <p class="single-item-price">
+                              <span>$<%= product.gia %></span>
+                            </p>
+                          </div>
+                          <div class="single-item-caption">
+                            <a class="add-to-cart pull-left" href="/shoppingCard/<%= product._id %>">
+                              <i class="fa fa-shopping-cart"></i>
+                            </a>
+                            <a class="beta-btn primary" href="/product/<%= product._id %>">
+                              Details <i class="fa fa-chevron-right"></i>
+                            </a>
+                            <div class="clearfix"></div>
+                          </div>
+                      </div>
                     </div>
-                    <div class="single-item-body">
-                        <p class="single-item-title"><%= product.ten %></p>
-                        <p class="single-item-price">
-                            <span>$<%= product.gia.toFixed(2) %></span>
-                        </p>
-                    </div>
-                    <div class="single-item-caption">
-                        <a
-                            class="add-to-cart pull-left"
-                            href="/add-to-cart/<%= product._id %>"
-                        >
-                            <i class="fa fa-shopping-cart"></i>
-                        </a>
-                        <a
-                            class="beta-btn primary"
-                            href="/product/<%= product._id %>"
-                        >
-                            Details <i class="fa fa-chevron-right"></i>
-                        </a>
-                        <div class="clearfix"></div>
-                    </div>
+                    <% }); %>
                 </div>
+              </div>
             </div>
-        <% }); %>
-    </div>
-</div>
           </div>
+          <!-- .main-content -->
         </div>
-        <!-- .main-content -->
+        <!-- #content -->
       </div>
-      <!-- #content -->
+      <!-- .container -->
     </div>
-    <!-- .container -->
     <%- include('../partials/footer') %>
-  </body>
+      <script>
+        const searchInput = document.querySelector('.gemini-search-input');
+        const priceRange = document.getElementById('priceRange');
+        const priceValue = document.getElementById('priceValue');
+        const productList = document.getElementById('product-list');
+
+        function fetchProducts() {
+          const keyword = searchInput.value;
+          const maxPrice = priceRange.value;
+
+          // Cập nhật số hiển thị cạnh thanh kéo
+          priceValue.innerText = `$${maxPrice}`;
+
+          fetch(`/api/search?s=${keyword}&price=${maxPrice}`)
+            .then(response => response.json())
+            .then(products => {
+              productList.innerHTML = '';
+              if (products.length === 0) {
+                productList.innerHTML = '<p class="text-center">Không tìm thấy sản phẩm phù hợp.</p>';
+                return;
+              }
+
+              products.forEach(product => {
+                const productHTML = `
+                          <div class="col-sm-3" style="margin-bottom: 30px;">
+                              <div class="single-item" style="padding: 5px;">
+                                  <div class="single-item-header">
+                                      <a href="/detailProduct?id=${product._id}">
+                                          <img src="${product.anh}" alt="${product.ten}" style="height: 320px; object-fit: cover; width: 100%;">
+                                      </a>
+                                  </div>
+                                  <div class="single-item-body">
+                                      <p class="single-item-title">${product.ten}</p>
+                                      <p class="single-item-price"><span>$${product.gia.toLocaleString()}</span></p>
+                                  </div>
+                                  <div class="single-item-caption">
+                                      <a class="add-to-cart pull-left" href="/shoppingCard/${product._id}"><i class="fa fa-shopping-cart"></i></a>
+                                      <a class="beta-btn primary" href="/detailProduct?id=${product._id}">Details <i class="fa fa-chevron-right"></i></a>
+                                      <div class="clearfix"></div>
+                                  </div>
+                              </div>
+                          </div>`;
+                productList.insertAdjacentHTML('beforeend', productHTML);
+              });
+            });
+        }
+
+        // Lắng nghe sự kiện khi gõ tên
+        searchInput.addEventListener('input', fetchProducts);
+
+        // Lắng nghe sự kiện khi kéo thanh giá
+        priceRange.addEventListener('input', fetchProducts);
+      </script>
+
+</body>
+
 </html>

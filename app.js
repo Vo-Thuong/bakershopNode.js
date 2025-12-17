@@ -1,63 +1,57 @@
-// app.js (ĐÃ CẬP NHẬT THÊM ADMIN ROUTES)
+// app.js (ĐÃ TỐI ƯU VÀ SỬA THỨ TỰ)
 
 const express = require("express");
 const path = require("path");
 const mongoose = require("mongoose");
 const session = require("express-session");
+const flash = require("connect-flash");
 
 const pageRoutes = require("./routes/pageRoutes");
 const adminRoutes = require("./routes/adminRoutes");
-const flash = require("connect-flash");
 const flashMessagesMiddleware = require("./middleware/flashMessagesMiddleware");
-const authMiddleware = require("./middleware/authMiddleware");
 
 const app = express();
 const PORT = 3000;
 
-app.use(
-  session({
-    secret: "your_secret_key",
-    resave: false,
-    saveUninitialized: true,
-  })
-);
-app.use(flash());
-
-app.use(flashMessagesMiddleware);
-// Kết nối MongoDB (OK)
+// 1. Kết nối MongoDB
 mongoose
   .connect("mongodb://127.0.0.1:27017/banhang")
   .then(() => console.log("MongoDB Connected!"))
   .catch((err) => console.log(err));
 
-// Middleware
+// 2. Middleware cơ bản
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
 
-// Cấu hình Session
+// 3. Cấu hình Session (CHỈ GIỮ LẠI 1 KHỐI)
 app.use(
   session({
     secret: "DAY_LA_CHUOI_BI_MAT_CHO_SESSION_CUA_BAN",
     resave: false,
-    saveUninitialized: false,
+    saveUninitialized: false, // Để false giúp tránh tạo session rỗng cho khách vãng lai
     cookie: {
       maxAge: 1000 * 60 * 60 * 24, // 1 ngày
     },
   })
 );
 
-app.use(express.static(path.join(__dirname, "public")));
+// 4. Flash messages
+app.use(flash());
+app.use(flashMessagesMiddleware);
 
-// Cấu hình EJS (OK)
+// 5. QUAN TRỌNG: Middleware gán session cho EJS (Phải đặt TRƯỚC Routes)
+app.use((req, res, next) => {
+  res.locals.session = req.session;
+  next();
+});
+
+// 6. Cấu hình EJS
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// =========================================================
-// 2. SỬ DỤNG ROUTES ADMIN (PHẢI ĐẶT TRƯỚC ROUTES CHUNG)
-// =========================================================
+// 7. Routes
 app.use("/admin", adminRoutes);
-
-// Sử dụng routes chung (Page Routes)
 app.use("/", pageRoutes);
 
 app.listen(PORT, () => {

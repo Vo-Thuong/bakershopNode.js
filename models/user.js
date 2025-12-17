@@ -28,8 +28,7 @@ const UserSchema = new Schema({
     default: "",
   },
   role: {
-    // <-- TRƯỜNG MỚI ĐÃ THÊM
-    type: Number, // 0: User thường, 1: Admin
+    type: Number,
     default: 0,
   },
   date: {

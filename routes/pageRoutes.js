@@ -21,6 +21,10 @@ router.get("/detailProduct", pageController.getDetailProductPage);
 router.get("/home", pageController.homeUser);
 router.get("/aboutUser", pageController.aboutUser);
 router.get("/contactUser", authMiddleware, pageController.contactUser);
+router.get("/detailProductUser", pageController.getDetailProductUserPage);
+// routes/pageRoutes.js
+router.get("/api/search", pageController.apiSearch);
+
 // 1. Route xử lý Thêm vào giỏ hàng
 router.get("/shoppingCard/:id", pageController.addToCard);
 
